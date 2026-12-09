@@ -210,19 +210,21 @@ D.forEach((d,i)=>{
   <div class="tm">${d[3]?d[3]+"<br>":""}श्रीमद्भागवत कथा: दोपहर 1:00 बजे से सायं 5:00 बजे तक</div>
   <div class="nav">${i?`<button class="btn o" data-i="${i-1}">← पिछला दिन</button>`:"<span></span>"}${i<6?`<button class="btn o" data-i="${i+1}">अगला दिन →</button>`:"<span></span>"}</div></div>`);
 });
-function show(i){document.querySelectorAll("#tabs button").forEach((b,k)=>b.classList.toggle("on",k==i));
+try{history.scrollRestoration="manual"}catch(e){}
+function toTop(){const d=document.documentElement;d.style.scrollBehavior="auto";window.scrollTo(0,0);d.scrollTop=0;document.body.scrollTop=0;requestAnimationFrame(()=>{d.style.scrollBehavior=""})}
+function show(i,init){document.querySelectorAll("#tabs button").forEach((b,k)=>b.classList.toggle("on",k==i));
   document.querySelectorAll(".dc").forEach((c,k)=>c.classList.toggle("on",k==i));
-  const t=tabs.children[i];t.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"})}
+  const t=tabs.children[i];if(init){tabs.scrollLeft+=t.getBoundingClientRect().left-tabs.getBoundingClientRect().left-(tabs.clientWidth-t.offsetWidth)/2}else{t.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"})}}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(b)show(+b.dataset.i)});
 const today=new Date(),start=new Date("2027-01-08T00:00:00+05:30");
-let k=Math.floor((today-start)/864e5);show(k>=0&&k<7?k:0);
-window.scrollTo(0,0);
+let k=Math.floor((today-start)/864e5);show(k>=0&&k<7?k:0,true);
+toTop();window.addEventListener("pageshow",toTop);window.addEventListener("load",()=>{toTop();setTimeout(toTop,150)});
 const aud=$("#aud"),mus=$("#mus");const VOL=.8;aud.volume=0;
 function fadeTo(v,ms){const s=aud.volume,t0=performance.now();(function f(n){const k=Math.min(1,(n-t0)/ms);aud.volume=Math.max(0,Math.min(1,s+(v-s)*k));if(k<1)requestAnimationFrame(f)})(t0)}
 aud.addEventListener("timeupdate",()=>{if(aud.duration&&aud.duration-aud.currentTime<3&&!aud._o){aud._o=1;fadeTo(0,2800)}if(aud.currentTime<.5&&aud._o){aud._o=0;fadeTo(VOL,2500)}});
 
 function sync(){mus.textContent=aud.paused?"🔇":"🔊"}
-$("#go").onclick=()=>{$("#cur").classList.add("gone");aud.play().catch(()=>{}).then(()=>{sync();fadeTo(VOL,2500)})};
+$("#go").onclick=()=>{toTop();$("#cur").classList.add("gone");setTimeout(toTop,50);aud.play().catch(()=>{}).then(()=>{sync();fadeTo(VOL,2500)})};
 mus.onclick=()=>{if(aud.paused){aud.play().catch(()=>{}).then(()=>{sync();fadeTo(VOL,1200)})}else{aud.pause();sync()}};sync();
 for(let i=0;i<9;i++){const p=document.createElement("div");p.className="petal";p.textContent=["🌸","🪷","🌼"][i%3];p.style.left=(i*11+3)+"%";p.style.animationDuration=(14+i*2)+"s";p.style.animationDelay=(-i*3)+"s";document.body.appendChild(p)}
 const T=new Date("2027-01-08T09:00:00+05:30");
