@@ -65,7 +65,7 @@ textarea{min-height:84px;resize:vertical}.r2{display:grid;grid-template-columns:
 <div class="f" id="ok"><div style="font-size:44px">🙏</div><h2>धन्यवाद!</h2><p>आपकी सहभागिता की सूचना हमें मिल गई है।<br>आपके स्वागत की प्रतीक्षा रहेगी।</p><div class="sm" id="sum"></div><div class="demo" id="demo" style="display:none">डेमो मोड: Google Sheet अभी जुड़ी नहीं है, इसलिए यह जानकारी कहीं सहेजी नहीं गई।</div><p style="font-weight:700;color:var(--red)">जय श्री कृष्ण</p><a class="lk" href="katha.html">← निमंत्रण कार्ड देखें</a></div>
 </div>
 <script>
-const SCRIPT_URL="PASTE_WEB_APP_URL_HERE";
+const SCRIPT_URL="https://script.google.com/macros/s/AKfycbxrva5ID72aVNjth6tdrEf6VOrrJBCn1KB33nEmrWOVORgMkD2tIRJ7B9pBdZsqsNob/exec";
 const $=s=>document.querySelector(s),fm=$("#fm");
 const dayBoxes=[...document.querySelectorAll('input[name=days]')];
 $("#all").onclick=()=>{const a=dayBoxes.every(b=>b.checked);dayBoxes.forEach(b=>b.checked=!a);$("#all").textContent=a?"✓ सभी 7 दिन चुनें":"✕ सभी हटाएँ"};
